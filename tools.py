@@ -22,8 +22,8 @@ def web_search(query : str) -> str:
     )
 
     return "\n----\n".join(out)
-print(web_search.invoke("what is the recent news of war?"))
 
+    
 @tool
 def scrape_url(url: str) -> str:
    """Scrape and return clean text content from a given URL for deeper reading."""
@@ -36,4 +36,6 @@ def scrape_url(url: str) -> str:
    except Exception as e:
         return f"Could not scrape URL: {str(e)}"
 
-print(scrape_url.invoke("https://www.cbsnews.com/news/iran-war-us-israel-considering-new-assault-sources-say/"))
+if __name__ == "__main__":
+    print(web_search.invoke("what is the recent news of war?"))
+    print(scrape_url.invoke("https://www.cbsnews.com/news/iran-war-us-israel-considering-new-assault-sources-say/"))
