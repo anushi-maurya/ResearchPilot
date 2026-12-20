@@ -12,8 +12,11 @@ on:
 # Tasks to perform
 jobs:
   build:
+
     name: Test ResearchPilot
-    runs-on: ubuntu-latest      
+    runs-on: ubuntu-latest  
+    env:
+      GROQ_API_KEY: dummy    
 
     steps:
        # Step 1: Get project code    

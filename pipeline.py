@@ -1,4 +1,8 @@
-from agents import build_reader_agents , build_search_agent , writer_chain , critic_chain
+from agents import build_reader_agents , build_search_agent , writer_chain , critic_chain, re
+
+def find_unsupported_links(report, sources):
+    pat = r"https?://[^\s)\]>\"']+"
+    return set(re.findall(pat, report)) - set(re.findall(pat, sources))
 
 def run_research_pipeline(topic : str) -> dict:
 
@@ -50,6 +54,10 @@ def run_research_pipeline(topic : str) -> dict:
         "topic" : topic,
         "research" : research_combined
     })
+
+    state["unsupported_links"] = find_unsupported_links(state["report"], research_combined)
+    if state["unsupported_links"]:
+       print("\n Unsupported links:", state["unsupported_links"])
 
     print("\n Final Report\n",state['report'])
 
