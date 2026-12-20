@@ -1,4 +1,5 @@
-from agents import build_reader_agents , build_search_agent , writer_chain , critic_chain, re
+import re
+from agents import build_reader_agents , build_search_agent , writer_chain , critic_chain
 
 def find_unsupported_links(report, sources):
     pat = r"https?://[^\s)\]>\"']+"
