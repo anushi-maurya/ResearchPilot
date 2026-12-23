@@ -1,6 +1,10 @@
 # ResearchPilot
 
-**ResearchPilot** is an AI-powered research assistant built using Python, LangChain, Groq API, and Streamlit with a multi-agent architecture.
+![CI](https://github.com/anushi-maurya/ResearchPilot/actions/workflows/ci.yml/badge.svg)
+
+**Live demo:** https://researchpilot-agents.streamlit.app
+
+A multi-agent AI research assistant. A search agent, a reader agent, a writer and a critic work in sequence to turn the web into a reviewed research report.
 
 ## Features
 
