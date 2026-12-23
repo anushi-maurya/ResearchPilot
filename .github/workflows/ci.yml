@@ -55,3 +55,13 @@ jobs:
         with:
           name: test-report
           path: test-report.xml  
+          
+  deploy-check:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Streamlit to redeploy
+        run: sleep 90
+      - name: Check the live app responds
+        run: curl -fsS https://researchpilot-agents.streamlit.app/ -o /dev/null        
